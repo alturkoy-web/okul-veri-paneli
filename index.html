@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okul Veri Paneli</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Okul Veri Paneli</h1>
+    <p>Not ve devamsızlık tablosunu yükle; hangi derste, hangi sınıfta ve hangi öğrencide desteğe ihtiyaç olduğunu gör.</p>
+  </header>
+
+  <section class="kontrol" aria-label="Veri ve filtreler">
+    <label>Sınıf <select id="sinif"></select></label>
+    <label>Not sınırı <input id="notSiniri" type="number" min="0" max="100" value="50"></label>
+    <label>Devamsızlık sınırı (gün) <input id="devSiniri" type="number" min="0" max="200" value="10"></label>
+    <label class="dugme">CSV yükle <input id="dosya" type="file" accept=".csv,text/csv"></label>
+    <button id="ornek" type="button">Örnek veriye dön</button>
+    <a href="ornek-veri.csv" download>Örnek CSV dosyası</a>
+  </section>
+  <p id="durum" role="status"></p>
+
+  <section id="ozet" class="ozet" aria-label="Özet"></section>
+
+  <div class="ikili">
+    <section class="kart"><h2>Derslere göre ortalama</h2><p class="alt" id="dersAlt"></p><div id="dersler"></div></section>
+    <section class="kart"><h2>Sınıflara göre ortalama</h2><p class="alt">Bütün sınıflar, 100 üzerinden</p><div id="siniflar"></div></section>
+  </div>
+
+  <section class="kart">
+    <h2>Devamsızlık ve not ilişkisi</h2>
+    <p class="alt" id="iliski"></p>
+    <div class="aciklama" aria-hidden="true">
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" class="nokta"/></svg> Sınırların içinde</span>
+      <span><svg width="12" height="12"><path d="M6 0L12 11H0Z" class="nokta destek"/></svg> Destek gerekebilir</span>
+    </div>
+    <div id="dagilim"></div>
+  </section>
+
+  <section class="kart">
+    <h2>Destek gerekebilecek öğrenciler</h2>
+    <p class="alt">Not ortalaması sınırın altında olan veya devamsızlığı sınıra ulaşan öğrenciler. Bu liste bir karar değil, öğrenciyle konuşmak için başlangıç noktasıdır.</p>
+    <div id="destek" class="tablo"></div>
+  </section>
+
+  <details class="kart"><summary>Bütün verileri tablo olarak göster</summary><div id="tumu" class="tablo"></div></details>
+
+  <footer>Yüklediğin dosya yalnızca tarayıcında işlenir, hiçbir yere gönderilmez. Sayfadaki örnek veriler uydurmadır.</footer>
+</main>
+<div id="ipucu" hidden></div>
+<script src="ornek-veri.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
